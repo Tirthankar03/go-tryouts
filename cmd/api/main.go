@@ -1,12 +1,16 @@
 package main
 
-import "log"
+import (
+	"log"
+
+	"github.com/Tirthakar03/social-go/internal/env"
+)
 
 // boot up dependencies, configuration
 func main() {
 
 	cfg := config{
-		addr: ":8080",
+		addr: env.GetString("ADDR", ":3000"),
 	}
 
 	app := &application{
